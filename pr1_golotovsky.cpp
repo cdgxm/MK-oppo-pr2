@@ -122,10 +122,14 @@ int main() {
     }
 
     std::cout << "ôàéëîâ ïðî÷èòàíî: " << files.size() << "\n";
+    int shown = 0;
     for (const File& file : files) {
         if (useDateFilter && !file.createdOn(fy, fm, fd)) continue;
         file.print(std::cout);
         file.print(fout);
+        ++shown;
     }
+    std::cout << "Показано файлов: " << shown << " из " << files.size() << "\n";
+    fout << "Показано файлов: " << shown << " из " << files.size() << "\n";
     return 0;
 }
