@@ -19,10 +19,13 @@ public:
         : name(name), year(year), month(month), day(day), size(size) {}
 
     void print(std::ostream& out) const {
-        out << "Íàçâàíèå ôàéëà: " << name << ", Äàòà ñîçäàíèÿ: "
+        out << "ÃÃ Ã§Ã¢Ã Ã­Ã¨Ã¥ Ã´Ã Ã©Ã«Ã : " << name << ", Ã„Ã Ã²Ã  Ã±Ã®Ã§Ã¤Ã Ã­Ã¨Ã¿: "
             << std::setfill('0') << std::setw(2) << day << "."
             << std::setw(2) << month << "." << std::setw(4) << year
-            << ", Ðàçìåð: " << size << " áàéò" << std::endl;
+            << ", ÃÃ Ã§Ã¬Ã¥Ã°: " << size << " Ã¡Ã Ã©Ã²" << std::endl;
+    }
+    bool createdOn(int y, int m, int d) const {
+        return year == y && month == m && day == d;
     }
 };
 
@@ -47,12 +50,12 @@ int main() {
 
     std::ifstream fin("input.txt");
     if (!fin) {
-        std::cout << "Îøèáêà: íå óäàëîñü îòêðûòü input.txt" << std::endl;
+        std::cout << "ÃŽÃ¸Ã¨Ã¡ÃªÃ : Ã­Ã¥ Ã³Ã¤Ã Ã«Ã®Ã±Ã¼ Ã®Ã²ÃªÃ°Ã»Ã²Ã¼ input.txt" << std::endl;
         return 1;
     }
     std::ofstream fout("input1.txt");
     if (!fout) {
-        std::cout << "Îøèáêà: íå óäàëîñü ñîçäàòü input1.txt" << std::endl;
+        std::cout << "ÃŽÃ¸Ã¨Ã¡ÃªÃ : Ã­Ã¥ Ã³Ã¤Ã Ã«Ã®Ã±Ã¼ Ã±Ã®Ã§Ã¤Ã Ã²Ã¼ input1.txt" << std::endl;
         return 1;
     }
 
@@ -70,19 +73,19 @@ int main() {
 
         std::vector<std::string> nameParts, dateParts, sizeParts;
         if (!RegSearch(line, nameRe, nameParts)) {
-            std::cout << "Ñòðîêà " << lineNumber << ": íå íàéäåíî èìÿ" << std::endl;
+            std::cout << "Ã‘Ã²Ã°Ã®ÃªÃ  " << lineNumber << ": Ã­Ã¥ Ã­Ã Ã©Ã¤Ã¥Ã­Ã® Ã¨Ã¬Ã¿" << std::endl;
             continue;
         }
         if (!RegSearch(line, dateRe, dateParts)) {
-            std::cout << "Ñòðîêà " << lineNumber << ": íå íàéäåíà äàòà" << std::endl;
+            std::cout << "Ã‘Ã²Ã°Ã®ÃªÃ  " << lineNumber << ": Ã­Ã¥ Ã­Ã Ã©Ã¤Ã¥Ã­Ã  Ã¤Ã Ã²Ã " << std::endl;
             continue;
         }
         if (!RegSearch(line, sizeRe, sizeParts)) {
-            std::cout << "Ñòðîêà " << lineNumber << ": íå íàéäåí ðàçìåð" << std::endl;
+            std::cout << "Ã‘Ã²Ã°Ã®ÃªÃ  " << lineNumber << ": Ã­Ã¥ Ã­Ã Ã©Ã¤Ã¥Ã­ Ã°Ã Ã§Ã¬Ã¥Ã°" << std::endl;
             continue;
         }
         if (line.find_first_not_of(" \t\r") != std::string::npos) {
-            std::cout << "Ñòðîêà " << lineNumber << ": ëèøíèå ñèìâîëû" << std::endl;
+            std::cout << "Ã‘Ã²Ã°Ã®ÃªÃ  " << lineNumber << ": Ã«Ã¨Ã¸Ã­Ã¨Ã¥ Ã±Ã¨Ã¬Ã¢Ã®Ã«Ã»" << std::endl;
             continue;
         }
 
@@ -92,16 +95,35 @@ int main() {
 
         if (!ch::year_month_day{ ch::year{y}, ch::month{static_cast<unsigned>(m)},
                                 ch::day{static_cast<unsigned>(d)} }.ok()) {
-            std::cout << "Ñòðîêà " << lineNumber << ": òàêîé äàòû íåò" << std::endl;
+            std::cout << "Ã‘Ã²Ã°Ã®ÃªÃ  " << lineNumber << ": Ã²Ã ÃªÃ®Ã© Ã¤Ã Ã²Ã» Ã­Ã¥Ã²" << std::endl;
             continue;
         }
 
         files.emplace_back(nameParts[0], y, m, d, std::stoll(sizeParts[0]));
     }
+    std::cout << "Filtr po date sozdaniya (GGGG.MM.DD; Enter - pokazat vse): ";
+    std::string filterLine;
+    std::getline(std::cin, filterLine);
 
-    std::cout << "ôàéëîâ ïðî÷èòàíî: " << files.size() << "\n";
-    fout << "ôàéëîâ ïðî÷èòàíî: " << files.size() << "\n";
+    bool useDateFilter = false;
+    int fy = 0, fm = 0, fd = 0;
+    if (!filterLine.empty()) {
+        std::vector<std::string> fp;
+        if (RegSearch(filterLine, dateRe, fp)) {
+            fy = std::stoi(fp[0]);
+            fm = std::stoi(fp[1]);
+            fd = std::stoi(fp[2]);
+            useDateFilter = ch::year_month_day{ ch::year{fy}, ch::month{static_cast<unsigned>(fm)},
+                                                ch::day{static_cast<unsigned>(fd)} }.ok();
+        }
+        if (!useDateFilter) {
+            std::cout << "ÐÐµÐºÐ¾Ñ€Ñ€ÐµÐºÑ‚Ð½Ð°Ñ Ð´Ð°Ñ‚Ð°, Ñ„Ð¸Ð»ÑŒÑ‚Ñ€ Ð½Ðµ Ð¿Ñ€Ð¸Ð¼ÐµÐ½Ñ‘Ð½" << std::endl;
+        }
+    }
+
+    std::cout << "Ã´Ã Ã©Ã«Ã®Ã¢ Ã¯Ã°Ã®Ã·Ã¨Ã²Ã Ã­Ã®: " << files.size() << "\n";
     for (const File& file : files) {
+        if (useDateFilter && !file.createdOn(fy, fm, fd)) continue;
         file.print(std::cout);
         file.print(fout);
     }
