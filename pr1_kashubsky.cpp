@@ -84,16 +84,18 @@ int main() {
     std::string classroomFilter;
     std::cout << "Filtr po auditorii (naprimer, A-101; Enter - pokazat vse): ";
     std::getline(std::cin, classroomFilter);
-
+    int shown = 0;
     for (const auto& l : lessons) {
         if (!classroomFilter.empty() &&
             StripQuotes(l.GetClassroom()) != StripQuotes(classroomFilter)) {
             continue;
         }
         std::cout << l;
+        ++shown;
     }
+    std::cout << "Показано занятий: " << shown << " из " << lessons.size() << "\n";
     for (const auto& l : lessons) {
-        std::cout << l;
+        std::cout << l;     
     }
     return 0;
 }
