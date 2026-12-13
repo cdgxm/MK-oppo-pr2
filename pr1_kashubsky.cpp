@@ -59,6 +59,12 @@ std::string regSerch(const std::string& input, const std::string& regexp) {
     }
     return matches[0].str();
 }
+std::string StripQuotes(const std::string& s) {
+    if (s.size() >= 2 && s.front() == '"' && s.back() == '"') {
+        return s.substr(1, s.size() - 2);
+    }
+    return s;
+}
 std::optional<Lesson> ParseLesson(const std::string& input) {
     const std::string date = regSerch(input, "[0-9]{4}\\.[0-9]{1,2}\\.[0-9]{1,2}");
     const std::string classroom = regSerch(input, "\"[A-Za-z]{1,3}-[0-9]{1,3}\"");
@@ -75,15 +81,16 @@ std::optional<Lesson> ParseLesson(const std::string& input) {
 }
 int main() {
     setlocale(0, "");
-    std::ifstream inputFile("input.txt");
-    std::vector<Lesson> lessons; 
-    std::string line;
-    while (std::getline(inputFile, line)) {
-        if (line.empty()) continue;
-        auto lesson = ParseLesson(line);
-        if (lesson.has_value()) {
-            lessons.push_back(lesson.value()); 
+    std::string classroomFilter;
+    std::cout << "Filtr po auditorii (naprimer, A-101; Enter - pokazat vse): ";
+    std::getline(std::cin, classroomFilter);
+
+    for (const auto& l : lessons) {
+        if (!classroomFilter.empty() &&
+            StripQuotes(l.GetClassroom()) != StripQuotes(classroomFilter)) {
+            continue;
         }
+        std::cout << l;
     }
     for (const auto& l : lessons) {
         std::cout << l;
