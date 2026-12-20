@@ -89,6 +89,10 @@ int main() {
     std::list<Lesson> lessons;
     std::string line;
     while (std::getline(inputFile, line)) {
+        // getline удаляет '\n', но при CRLF оставляет '\r' в конце строки.
+        if (!line.empty() && line.back() == '\r') {
+            line.pop_back();
+        }
         if (line.empty()) continue;
         ParseLesson(line, lessons);
     }
