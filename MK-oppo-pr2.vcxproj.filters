@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{8E3D5C62-998D-4D09-9C1B-3265DD38A843}</UniqueIdentifier>
+      <Extensions>cpp;c;cxx</Extensions>
+    </Filter>
+    <Filter Include="Data Files">
+      <UniqueIdentifier>{B9B4014D-5786-4F4E-9A6C-5B315E19D65E}</UniqueIdentifier>
+      <Extensions>txt;json;csv</Extensions>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="pr1_kashubsky.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="input.txt">
+      <Filter>Data Files</Filter>
+    </None>
+  </ItemGroup>
+</Project>
