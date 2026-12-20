@@ -5,6 +5,10 @@
       <UniqueIdentifier>{8E3D5C62-998D-4D09-9C1B-3265DD38A843}</UniqueIdentifier>
       <Extensions>cpp;c;cxx</Extensions>
     </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{2E9A2125-8431-4D3A-9011-7F6EEF9D3632}</UniqueIdentifier>
+      <Extensions>h;hpp</Extensions>
+    </Filter>
     <Filter Include="Data Files">
       <UniqueIdentifier>{B9B4014D-5786-4F4E-9A6C-5B315E19D65E}</UniqueIdentifier>
       <Extensions>txt;json;csv</Extensions>
@@ -14,6 +18,32 @@
     <ClCompile Include="pr1_kashubsky.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\lesson.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lesson_parser.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lesson_repository.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lesson_service.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="include\lesson.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\lesson_parser.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\lesson_repository.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\lesson_service.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="input.txt">
