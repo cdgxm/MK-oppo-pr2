@@ -17,5 +17,10 @@ else()
     target_compile_options(mk_oppo_pr2 PRIVATE -Wall -Wextra -Wpedantic)
 endif()
 
-# The program reads input.txt from its working directory.
-configure_file(input.txt input.txt COPYONLY)
+# Copy the data file next to the executable for all generator types.
+add_custom_command(TARGET mk_oppo_pr2 POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            "${CMAKE_CURRENT_SOURCE_DIR}/input.txt"
+            "$<TARGET_FILE_DIR:mk_oppo_pr2>/input.txt"
+    VERBATIM
+)
