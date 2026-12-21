@@ -1,0 +1,15 @@
+PROJECT_NAME           = "MK-oppo-pr2"
+PROJECT_BRIEF          = "Учет учебных занятий"
+OUTPUT_DIRECTORY       = docs
+INPUT                  = include src pr1_kashubsky.cpp
+FILE_PATTERNS          = *.h *.cpp
+RECURSIVE              = NO
+EXTRACT_ALL            = YES
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = NO
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+HAVE_DOT               = NO
+QUIET                  = YES
+WARNINGS               = YES
+WARN_IF_UNDOCUMENTED   = NO

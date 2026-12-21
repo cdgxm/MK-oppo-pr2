@@ -6,9 +6,12 @@
 
 namespace academy {
 
+/// Преобразует текстовую запись в объект занятия.
 class LessonParser {
  public:
-  Lesson Parse(const std::string& line) const;
+  /// Разбирает одну строку целиком.
+  /// \throw std::runtime_error Если формат строки или данные некорректны.
+  [[nodiscard]] Lesson Parse(const std::string& line) const;
 };
 
 }  // namespace academy

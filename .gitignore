@@ -38,6 +38,9 @@ Release/
 *.tlog
 *.log
 
+# Generated API documentation
+docs/
+
 # Temporary files and exchange patches
 *.patch
 *.diff

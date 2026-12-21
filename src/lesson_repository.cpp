@@ -1,9 +1,15 @@
 #include "lesson_repository.h"
 
+#include "lesson_parser.h"
+
 #include <algorithm>
 #include <cctype>
+#include <cstddef>
+#include <exception>
+#include <filesystem>
 #include <fstream>
 #include <stdexcept>
+#include <string>
 #include <utility>
 
 namespace academy {
@@ -43,6 +49,9 @@ LoadResult LessonRepository::Load(const LessonParser& parser) const {
     } catch (const std::exception& error) {
       result.errors.push_back(LoadError{line_number, error.what()});
     }
+  }
+  if (input.bad()) {
+    throw std::runtime_error("Ошибка чтения файла: " + path_.string());
   }
   return result;
 }

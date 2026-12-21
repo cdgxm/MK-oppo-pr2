@@ -1,5 +1,7 @@
 #include "lesson_parser.h"
 
+#include "lesson.h"
+
 #include <regex>
 #include <stdexcept>
 #include <string>
